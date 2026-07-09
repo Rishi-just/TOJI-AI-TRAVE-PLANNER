@@ -1,0 +1,11 @@
+(async () => {
+  const res = await fetch('http://localhost:3000/api/chat/general', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      messages: [{ sender: 'user', text: 'Hi Toji!' }],
+      trip: { destination: 'Paris' }
+    })
+  });
+  console.log(await res.json());
+})();

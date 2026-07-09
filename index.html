@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <script>
+      // Patch global fetch to be configurable and writable with a getter/setter.
+      // This prevents "Uncaught TypeError: Cannot set property fetch of #<Window> which has only a getter"
+      // when polyfills or injected debugging tools attempt to override fetch in read-only iframe environments.
+      (function() {
+        try {
+          var target = typeof globalThis !== 'undefined' ? globalThis : window;
+          if (target && target.fetch) {
+            var originalFetch = target.fetch;
+            var currentFetch = originalFetch;
+            Object.defineProperty(target, 'fetch', {
+              get: function() {
+                return currentFetch;
+              },
+              set: function(val) {
+                currentFetch = val;
+              },
+              configurable: true,
+              enumerable: true
+            });
+          }
+        } catch (e) {
+          console.warn('Failed to define fetch setter patch:', e);
+        }
+      })();
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aura — AI Travel Planner</title>
+    <!-- Premium Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <!-- Leaflet Map CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+    <!-- Leaflet Map JS CDN -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <style>
+      body {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        background-color: #FCFBF9;
+        color: #18181b;
+      }
+      h1, h2, h3, h4 {
+        font-family: 'Space Grotesk', sans-serif;
+      }
+      .mono-text {
+        font-family: 'JetBrains Mono', monospace;
+      }
+      /* Custom map marker style overrides matching Stippl.io */
+      .leaflet-container {
+        background-color: #f4f4f5 !important;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+      }
+      .leaflet-bar {
+        border: 1px solid #e4e4e7 !important;
+        box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05) !important;
+        border-radius: 12px !important;
+        overflow: hidden;
+      }
+      .leaflet-bar a {
+        background-color: #ffffff !important;
+        color: #27272a !important;
+        border-bottom: 1px solid #f4f4f5 !important;
+        transition: all 0.2s;
+      }
+      .leaflet-bar a:hover {
+        background-color: #f4f4f5 !important;
+        color: #10b981 !important;
+      }
+      /* Marker Badges */
+      .stippl-marker-badge-tooltip {
+        background: transparent !important;
+        border: none !important;
+        box-shadow: none !important;
+        color: #ffffff !important;
+        font-weight: 800 !important;
+        font-size: 10px !important;
+        text-shadow: 0 1px 2px rgba(0,0,0,0.4);
+        pointer-events: none;
+      }
+    </style>
+  </head>
+  <body class="bg-[#FCFBF9] text-zinc-800 antialiased overflow-x-hidden">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+

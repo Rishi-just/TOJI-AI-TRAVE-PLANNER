@@ -1,0 +1,12 @@
+{
+  "users": [
+    {
+      "id": "demo-user",
+      "email": "demo@auratravel.com",
+      "passwordHash": "e5e9fa1ba31ecd1ae84f75caaa474f3a663f05f4",
+      "name": "Demo Traveler",
+      "createdAt": "2026-07-09T06:34:34.497Z"
+    }
+  ],
+  "trips": []
+}

@@ -1,0 +1,76 @@
+{
+  "collections": {
+    "users": {
+      "description": "User profiles and configuration settings",
+      "fields": {
+        "uid": { "type": "string", "description": "Unique Firebase Authentication UID" },
+        "email": { "type": "string", "description": "User email address" },
+        "displayName": { "type": "string", "description": "User display name" },
+        "photoURL": { "type": "string", "description": "Profile picture URL" },
+        "createdAt": { "type": "timestamp" }
+      },
+      "indexes": []
+    },
+    "trips": {
+      "description": "Planned travel itineraries and custom budget configs",
+      "fields": {
+        "id": { "type": "string", "description": "Trip unique identifier" },
+        "userId": { "type": "string", "description": "UID of the owner" },
+        "destination": { "type": "string" },
+        "budget": { "type": "number" },
+        "days": { "type": "array" },
+        "weather": { "type": "object" },
+        "itinerary": { "type": "object" },
+        "packingList": { "type": "array" },
+        "completedActivities": { "type": "array" },
+        "updatedAt": { "type": "timestamp" }
+      },
+      "indexes": [
+        {
+          "fields": [
+            { "fieldPath": "userId", "order": "ASCENDING" },
+            { "fieldPath": "updatedAt", "order": "DESCENDING" }
+          ]
+        }
+      ]
+    },
+    "expenses": {
+      "description": "Budget expenses itemized per user",
+      "fields": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "category": { "type": "string" },
+        "amount": { "type": "number" },
+        "name": { "type": "string" },
+        "date": { "type": "string" },
+        "updatedAt": { "type": "timestamp" }
+      },
+      "indexes": [
+        {
+          "fields": [
+            { "fieldPath": "userId", "order": "ASCENDING" },
+            { "fieldPath": "updatedAt", "order": "DESCENDING" }
+          ]
+        }
+      ]
+    },
+    "favorites": {
+      "description": "User saved favorite locations or attractions",
+      "fields": {
+        "userId": { "type": "string" },
+        "favorites": { "type": "array" },
+        "updatedAt": { "type": "timestamp" }
+      },
+      "indexes": []
+    },
+    "markers": {
+      "description": "Custom travel map coordinates and details",
+      "fields": {
+        "userId": { "type": "string" },
+        "markers": { "type": "array" },
+        "updatedAt": { "type": "timestamp" }
+      },
+      "indexes": []
+    }
+  }
+}
